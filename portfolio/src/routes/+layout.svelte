@@ -47,7 +47,7 @@
 			hoverColor: '#0A66C2'
 		},
 		{
-			href: 'https://github.com/Github11200/resume/releases/latest/download/Jinay_Patel_Resume.pdf',
+			href: 'https://raw.githubusercontent.com/Github11200/resume/main/public/Jinay_Patel_Resume.pdf',
 			ariaLabel: 'Resume',
 			icon: FileUser,
 			hoverColor: '#FF0000'
