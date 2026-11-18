@@ -7,6 +7,41 @@
 /* Short viewports (small laptops with browser chrome, landscape phones): tighten vertical spacing. */
 @custom-variant short (@media (max-height: 700px));
 
+/* Fluid type scale: ~375px phone → full size from ~820px (iPad) up. Every step is a clamp(), so
+   phone, tablet and desktop sizes grow together instead of jumping at breakpoints.
+   Nothing in the scale can render below 0.75rem (12px). The tokens own their
+   line-height; use the matching `text-display`, `text-title`, `text-body`,
+   `text-small` and `text-meta` utilities instead of ad-hoc sizes. */
+@theme {
+  /* Hero name */
+  --text-display: clamp(1.875rem, 0.714rem + 4.95vw, 3.5rem);
+  --text-display--line-height: 1.05;
+
+  /* Hero name on short viewports (`short:` variant, max-height: 700px) */
+  --text-display-short: clamp(1.875rem, 1.655rem + 0.939vw, 2.5rem);
+  --text-display-short--line-height: 1.05;
+
+  /* Article/page titles and prose h1–h2 */
+  --text-heading: clamp(1.5rem, 1.3rem + 0.85vw, 1.875rem);
+  --text-heading--line-height: 1.2;
+
+  /* Card titles and prose h3 */
+  --text-title: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --text-title--line-height: 1.3;
+
+  /* Body copy: hero bullets, subtitle, prose paragraphs */
+  --text-body: clamp(0.875rem, 0.75rem + 0.6vw, 1rem);
+  --text-body--line-height: 1.6;
+
+  /* Secondary copy: card descriptions */
+  --text-small: clamp(0.8125rem, 0.7rem + 0.5vw, 0.9375rem);
+  --text-small--line-height: 1.55;
+
+  /* Meta copy: dates, captions, buttons */
+  --text-meta: clamp(0.75rem, 0.65rem + 0.45vw, 0.875rem);
+  --text-meta--line-height: 1.4;
+}
+
 :root {
   --radius: 0rem;
   --background: #f4efe3;
@@ -80,90 +115,59 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@theme {
+  --font-mono: 'JetBrains Mono', monospace;
+  --animate-collage-marquee: collage-marquee 38s linear infinite;
+  /* Safety net: reveal targets become visible after 2s even if GSAP never runs. */
+  --animate-reveal-safety: reveal-safety 0s 2s forwards;
+
+  @keyframes collage-marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes reveal-safety {
+    to {
+      visibility: visible;
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
 
-  :not(pre)>code {
-    background-color: var(--accent);
-    color: var(--accent-foreground);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding-inline: calc(var(--spacing) * 1.5);
-    padding-block: calc(var(--spacing) * 0.5);
-    font-size: 0.9em;
-  }
-
-  .prose :not(pre)>code::before,
-  .prose :not(pre)>code::after {
-    content: '';
-  }
-
   body {
-    @apply bg-background text-foreground;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 400;
-    scrollbar-width: none;
+    @apply bg-background font-mono font-normal text-foreground [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
   }
 
-  body::-webkit-scrollbar {
-    display: none;
+  :not(pre) > code {
+    @apply rounded-lg border border-border bg-accent px-1.5 py-0.5 text-[0.9em] text-accent-foreground;
   }
 
-  .blog-content {
-    font-size: 1rem;
-    line-height: 1.8;
-  }
-
-  .blog-content p,
-  .blog-content ul,
-  .blog-content ol {
-    margin-top: calc(var(--spacing) * 6);
-    line-height: 1.85;
-  }
-
-  .blog-content img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 0;
-    margin-top: calc(var(--spacing) * 8);
-    margin-bottom: calc(var(--spacing) * 10);
-  }
-
-  .blog-content pre {
-    margin-top: calc(var(--spacing) * 8);
-    margin-bottom: calc(var(--spacing) * 8);
-  }
-
-  .blog-content pre+p,
-  .blog-content pre+ul,
-  .blog-content pre+ol,
-  .blog-content p+pre,
-  .blog-content ul+pre,
-  .blog-content ol+pre {
-    margin-top: calc(var(--spacing) * 8);
-  }
-
-  .blog-content :not(pre)>code {
-    font-size: 0.95em;
+  .prose :not(pre) > code {
+    @apply before:content-none after:content-none;
   }
 
   h1 {
-    @apply mt-10 mb-4 scroll-m-20 text-3xl font-bold tracking-tight first:mt-0 lg:text-4xl;
+    @apply mt-10 mb-4 scroll-m-20 text-heading font-bold tracking-tight first:mt-0;
   }
 
   h2 {
-    @apply mt-10 mb-4 scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0;
+    @apply mt-10 mb-4 scroll-m-20 border-b pb-2 text-heading font-semibold tracking-tight first:mt-0;
   }
 
   h3 {
-    @apply mt-8 mb-3 scroll-m-20 text-xl font-semibold tracking-tight;
+    @apply mt-8 mb-3 scroll-m-20 text-title font-semibold tracking-tight;
   }
 
   p {
-    @apply mt-6 leading-7 text-sm;
+    @apply mt-6 text-body;
   }
 
   ul {
@@ -175,117 +179,23 @@
   }
 }
 
-@theme {
-  --animate-collage-marquee: collage-marquee 38s linear infinite;
-
-  @keyframes collage-marquee {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
+@layer components {
+  /* Long-form article body (markdown rendered by mdsvex). */
+  .blog-content {
+    @apply text-body leading-[1.8];
+    @apply [&_:is(p,ul,ol)]:mt-6 [&_:is(p,ul,ol)]:leading-[1.85];
+    @apply [&_img]:mt-8 [&_img]:mb-10 [&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:rounded-none;
+    @apply [&_pre]:my-8 [&_pre+:is(p,ul,ol)]:mt-8 [&_:is(p,ul,ol)+pre]:mt-8;
+    @apply [&_:not(pre)>code]:text-[0.95em];
   }
-}
 
-.grain-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: url('/grain.png');
-  opacity: 0.04;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  z-index: 9999;
-}
+  /* Hide GSAP reveal targets before hydration (the `js` class is set in app.html) so
+     content never flashes and then hides. Reduced motion skips this entirely. */
+  :is(.nav-link-item, .connect-link-item, .hero-intro, .hero-bullet, .hero-carousel, .project-card-wrapper, .writing-card-wrapper, .article-back-button, .article-header-card, .blog-content) {
+    @apply motion-safe:in-[.js]:invisible motion-safe:in-[.js]:animate-reveal-safety;
+  }
 
-/* Start reveals on first paint, before hydration, so content never flashes then hides.
-   With reduced motion, the normal visible styles apply immediately. */
-@media (prefers-reduced-motion: no-preference) {
-	.nav-link-item,
-	.connect-link-item,
-	.hero-intro,
-	.hero-bullet,
-	.hero-carousel,
-	.project-card-wrapper,
-	.writing-card-wrapper,
-	.article-back-button,
-	.article-header-card,
-	.blog-content {
-		animation: entrance-reveal var(--entrance-duration, 550ms) cubic-bezier(0.33, 1, 0.68, 1)
-			var(--entrance-delay, 0ms) both;
-	}
-
-	.nav-link-item,
-	.connect-link-item {
-		--entrance-y: -6px;
-		--entrance-duration: 500ms;
-		animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-	}
-
-	.nav-link-item {
-		--entrance-delay: calc(100ms + var(--entrance-index, 0) * 40ms);
-	}
-
-	.connect-link-item {
-		--entrance-delay: calc(200ms + var(--entrance-index, 0) * 35ms);
-	}
-
-	.hero-intro {
-		--entrance-y: 8px;
-	}
-
-	.hero-bullet {
-		--entrance-x: -8px;
-		--entrance-duration: 500ms;
-		--entrance-delay: calc(120ms + var(--entrance-index, 0) * 60ms);
-	}
-
-	.hero-carousel {
-		--entrance-y: 12px;
-		--entrance-duration: 650ms;
-		--entrance-delay: 300ms;
-	}
-
-	.project-card-wrapper {
-		--entrance-y: 16px;
-		--entrance-scale: 0.98;
-		--entrance-delay: calc(50ms + var(--entrance-index, 0) * 70ms);
-	}
-
-	.writing-card-wrapper {
-		--entrance-y: 16px;
-		--entrance-delay: calc(50ms + var(--entrance-index, 0) * 80ms);
-	}
-
-	.article-back-button {
-		--entrance-x: -6px;
-		--entrance-duration: 400ms;
-		animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-	}
-
-	.article-header-card {
-		--entrance-y: 12px;
-		--entrance-duration: 500ms;
-		--entrance-delay: 100ms;
-	}
-
-	.blog-content {
-		--entrance-y: 10px;
-		--entrance-duration: 600ms;
-		--entrance-delay: 200ms;
-	}
-}
-
-@keyframes entrance-reveal {
-	from {
-		opacity: 0;
-		transform: translate(var(--entrance-x, 0), var(--entrance-y, 0)) scale(var(--entrance-scale, 1));
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
+  :is(.nav-link-item, .connect-link-item) {
+    @apply in-[.motion-nav-done]:visible in-[.motion-nav-done]:animate-none;
+  }
 }

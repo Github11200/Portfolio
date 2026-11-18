@@ -14,7 +14,7 @@
 </script>
 
 <div class="relative flex-1 flex flex-col w-full">
-	<section class="relative w-full px-4 pt-6 pb-12 sm:px-8 sm:pt-12 sm:pb-16 lg:px-14">
+	<section class="relative w-full px-4 sm:px-6 pt-6 pb-12 sm:pt-8 sm:pb-16">
 		<div class="grid auto-rows-fr gap-6 max-w-4xl">
 			{#each posts as post, i (i)}
 				<div class="writing-card-wrapper flex flex-col" style:--entrance-index={i}>

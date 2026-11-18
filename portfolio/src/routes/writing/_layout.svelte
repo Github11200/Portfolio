@@ -17,29 +17,29 @@
 </svelte:head>
 
 <div class="relative flex-1 flex flex-col overflow-hidden">
-	<section class="relative mx-auto w-full max-w-4xl px-4 py-6 sm:px-8 sm:py-10">
-		<div class="article-back-button mt-2 sm:mt-6 flex justify-start">
+	<section class="relative mx-auto w-full max-w-3xl px-4 sm:px-6 pt-6 pb-12 sm:pt-8 sm:pb-16">
+		<div class="article-back-button flex justify-start">
 			<Button
 				variant="outline"
 				href={resolve('/writing')}
 				size="sm"
-				class="gap-2 text-xs sm:text-sm font-medium"
+				class="gap-2 text-meta font-medium"
 			>
 				← Back to Posts
 			</Button>
 		</div>
 		<div class="article-header-card">
 			<Card.Root
-				class="mx-auto mt-4 mb-6 gap-0 overflow-hidden rounded-(--radius) border border-border bg-card py-0 shadow-none"
+				class="mx-auto my-6 gap-0 overflow-hidden rounded-(--radius) border border-border bg-card py-0 shadow-none"
 			>
 			{#if image}
 				<enhanced:img src={image} alt={imageAlt ?? title} loading="lazy" class="h-48 sm:h-96 w-full object-cover" />
 			{/if}
-			<Card.Header class="border-b border-border px-4 py-3 sm:px-8 sm:py-4">
-				<Card.Title class="text-xl sm:text-2xl">{title}</Card.Title>
+			<Card.Header class="border-b border-border p-4 sm:px-6">
+				<Card.Title class="text-heading tracking-tight">{title}</Card.Title>
 			</Card.Header>
-			<Card.Content class="px-4 py-2 sm:px-8 sm:py-2">
-				<p class="m-0 text-xs sm:text-sm text-muted-foreground">{date}</p>
+			<Card.Content class="px-4 py-2 sm:px-6">
+				<p class="m-0 text-meta text-muted-foreground">{date}</p>
 			</Card.Content>
 		</Card.Root>
 		</div>
@@ -55,7 +55,7 @@
 				variant="outline"
 				href={resolve('/writing')}
 				size="sm"
-				class="gap-2 text-sm font-medium"
+				class="gap-2 text-meta font-medium"
 			>
 				← Back to Posts
 			</Button>

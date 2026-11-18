@@ -50,7 +50,7 @@
 </script>
 
 <div class="relative flex w-full flex-1 flex-col">
-	<section class="relative w-full px-4 pt-6 pb-12 sm:px-8 sm:pt-12 sm:pb-16 lg:px-14">
+	<section class="relative w-full px-4 sm:px-6 pt-6 pb-12 sm:pt-8 sm:pb-16">
 		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{#each projects as project, index (index)}
 				<div class="project-card-wrapper flex" style:--entrance-index={index}>

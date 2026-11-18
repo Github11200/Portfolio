@@ -3,7 +3,7 @@
 	import PostLink from '$lib/components/ui/button/PostLink.svelte';
 	import { ArrowRight } from '@lucide/svelte';
 
-	import { animate } from 'animejs';
+	import { hoverLift } from '$lib/motion';
 
 	interface Props {
 		post: {
@@ -15,35 +15,13 @@
 	}
 
 	const { post }: Props = $props();
-
-	let boxEl: HTMLElement | null = $state(null);
-
-	function handleMouseEnter() {
-		if (!boxEl) return;
-		animate(boxEl, {
-			translateY: -2,
-			duration: 250,
-			ease: 'outQuad'
-		});
-	}
-
-	function handleMouseLeave() {
-		if (!boxEl) return;
-		animate(boxEl, {
-			translateY: 0,
-			duration: 300,
-			ease: 'outQuad'
-		});
-	}
 </script>
 
 <div
-	bind:this={boxEl}
-	onmouseenter={handleMouseEnter}
-	onmouseleave={handleMouseLeave}
+	use:hoverLift={{ y: -2 }}
 	class="h-full w-full will-change-transform"
 >
-	<Card.Root class="relative h-full overflow-hidden bg-card py-0 shadow-none">
+	<Card.Root class="relative h-full overflow-hidden bg-card py-0 shadow-none transition-colors duration-200 hover:border-foreground/40 has-[a:focus-visible]:border-ring">
 	<div class="group h-full transition-colors">
 		<div class="flex h-full flex-col md:flex-row">
 			<div
@@ -56,17 +34,17 @@
 					class="absolute inset-0 h-full w-full object-cover object-center"
 				/>
 			</div>
-			<div class="flex min-w-0 flex-1 flex-col gap-4 p-4">
+			<div class="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
 				<div class="min-w-0 w-full">
-					<Card.Title class="text-base lg:text-lg tracking-tight leading-snug">{post.title}</Card.Title>
-					<Card.Description class="mt-2 max-w-2xl text-xs leading-normal">
+					<Card.Title class="text-title tracking-tight">{post.title}</Card.Title>
+					<Card.Description class="mt-2 max-w-2xl text-small">
 						{post.description}
 					</Card.Description>
 				</div>
 
 				<PostLink
 					href={post.href}
-					class="mt-auto self-end text-xs"
+					class="mt-auto self-end text-meta after:absolute after:inset-0 after:content-['']"
 				/>
 			</div>
 		</div>

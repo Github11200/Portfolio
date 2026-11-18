@@ -13,13 +13,32 @@
 	import { FileUser, LibraryBig, Menu, X } from '@lucide/svelte';
 	import { cn } from '$lib/utils';
 	import WaterlooWebring from '$lib/components/WaterlooWebring.svelte';
+	import { slide } from 'svelte/transition';
+	import { prefersReducedMotion } from 'svelte/motion';
+	import { afterNavigate } from '$app/navigation';
+	import { onDestroy } from 'svelte';
+	import { revealPage } from '$lib/motion';
+
+	let firstNavigation = true;
+	let cleanupReveal: (() => void) | undefined;
+	afterNavigate(() => {
+		cleanupReveal?.();
+		cleanupReveal = revealPage(document, firstNavigation);
+		firstNavigation = false;
+	});
+	onDestroy(() => cleanupReveal?.());
 
 	injectAnalytics({ mode: dev ? 'development' : 'production' });
 
 	let { children } = $props();
 
 	let isMobileMenuOpen = $state(false);
-	let hoveredIcon = $state<string | null>(null);
+
+	// Close the mobile menu whenever the route changes (links, back/forward).
+	$effect(() => {
+		void page.url.pathname;
+		isMobileMenuOpen = false;
+	});
 
 	const navLinks = [
 		{ name: 'home', href: resolve('/') },
@@ -38,7 +57,7 @@
 			href: 'https://github.com/Github11200',
 			ariaLabel: 'GitHub',
 			icon: GithubLineIcon,
-			hoverColor: '#000000'
+			hoverColor: '#24292f'
 		},
 		{
 			href: 'https://www.linkedin.com/in/jinay-patel-6369002b4/',
@@ -50,10 +69,12 @@
 			href: 'https://raw.githubusercontent.com/Github11200/resume/main/public/Jinay_Patel_Resume.pdf',
 			ariaLabel: 'Resume',
 			icon: FileUser,
-			hoverColor: '#FF0000'
+			hoverColor: '#b91c1c'
 		}
 	];
 </script>
+
+<svelte:window onkeydown={(e) => e.key === 'Escape' && (isMobileMenuOpen = false)} />
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
@@ -62,7 +83,12 @@
 <Toaster position="top-center" richColors />
 
 <Tooltip.Provider>
-	<div class="grain-overlay" aria-hidden="true"></div>
+	<div class="pointer-events-none fixed inset-0 z-9999 bg-[url('/grain.png')] opacity-4 mix-blend-multiply" aria-hidden="true"></div>
+	<a
+		href="#main"
+		class="sr-only z-10000 bg-primary text-meta text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-4 focus:py-2"
+		>Skip to content</a
+	>
 	<div class="flex min-h-dvh w-full flex-col overflow-x-hidden bg-background text-foreground">
 		<!-- Top Navigation Bar -->
 		<header class="sticky top-0 z-50 w-full border-b border-border bg-background">
@@ -79,7 +105,7 @@
 								href={link.href}
 								style:--entrance-index={index}
 								class={cn(
-									'nav-link-item flex items-center border-r border-border px-5 text-base transition-colors',
+									'nav-link-item flex items-center border-r border-border px-6 text-base transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
 									isActive
 										? 'bg-primary text-primary-foreground'
 										: 'text-muted-foreground hover:text-foreground'
@@ -92,9 +118,11 @@
 
 					<!-- Mobile Hamburger -->
 					<button
-						class="flex items-center border-r border-border px-4 text-muted-foreground hover:text-foreground sm:hidden"
+						class="flex min-w-11 items-center justify-center border-r border-border px-4 text-muted-foreground transition-colors hover:text-foreground sm:hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
 						onclick={() => (isMobileMenuOpen = !isMobileMenuOpen)}
-						aria-label="Toggle Menu"
+						aria-label="Toggle menu"
+						aria-expanded={isMobileMenuOpen}
+						aria-controls="mobile-nav"
 					>
 						{#if isMobileMenuOpen}
 							<X class="size-4" />
@@ -115,14 +143,10 @@
 										href={connectLink.href}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="connect-link-item flex items-center justify-center border-l border-border px-3 text-muted-foreground transition-colors sm:px-4"
-										style="--entrance-index: {index}; color: {hoveredIcon === connectLink.ariaLabel
-											? connectLink.hoverColor
-											: ''}; background-color: {hoveredIcon === connectLink.ariaLabel
-											? connectLink.hoverColor + '15'
-											: ''}"
-										onmouseenter={() => (hoveredIcon = connectLink.ariaLabel)}
-										onmouseleave={() => (hoveredIcon = null)}
+										aria-label={connectLink.ariaLabel}
+										class="connect-link-item flex min-w-11 items-center justify-center border-l border-border px-3 text-muted-foreground transition-colors hover:bg-(--hover-color)/8 hover:text-(--hover-color) focus-visible:bg-(--hover-color)/8 focus-visible:text-(--hover-color) sm:px-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+										style:--entrance-index={index}
+										style:--hover-color={connectLink.hoverColor}
 									>
 										<connectLink.icon class="size-[18px]" />
 									</a>
@@ -138,7 +162,11 @@
 
 			<!-- Mobile Dropdown Nav -->
 			{#if isMobileMenuOpen}
-				<nav class="flex flex-col border-t border-border sm:hidden">
+				<nav
+					id="mobile-nav"
+					class="flex flex-col border-t border-border sm:hidden"
+					transition:slide={{ duration: prefersReducedMotion.current ? 0 : 200 }}
+				>
 					{#each navLinks as link}
 						{@const isActive =
 							page.url.pathname === link.href ||
@@ -147,7 +175,7 @@
 							href={link.href}
 							onclick={() => (isMobileMenuOpen = false)}
 							class={cn(
-								'flex items-center gap-3 border-b border-border px-5 py-3 text-base transition-colors',
+								'flex min-h-11 items-center gap-2 border-b border-border px-4 py-2 text-base transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
 								isActive
 									? 'bg-primary text-primary-foreground'
 									: 'text-muted-foreground hover:text-foreground'
@@ -160,12 +188,12 @@
 			{/if}
 		</header>
 
-		<main class="relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col">
+		<main id="main" tabindex="-1" class="relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col outline-none">
 			{@render children()}
 		</main>
 
 		<!-- Waterloo Network Widget -->
-		<footer class="shrink-0 py-2 sm:py-4 short:py-1">
+		<footer class="shrink-0 py-2">
 			<WaterlooWebring />
 		</footer>
 	</div>

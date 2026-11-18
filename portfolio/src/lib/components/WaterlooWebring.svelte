@@ -48,10 +48,10 @@
 	}
 </script>
 
-<nav class="flex h-10 items-center justify-center gap-2 text-foreground" aria-label="UWaterloo webring">
+<nav class="flex h-7 items-center justify-center gap-2 text-foreground sm:h-10 sm:gap-4 sm:short:h-7 sm:short:gap-2" aria-label="UWaterloo webring">
 	<button
 		type="button"
-		class="webring-arrow"
+		class="relative flex size-6 cursor-pointer items-center justify-center border-none bg-transparent text-sm leading-none sm:size-8 sm:text-lg sm:short:size-6 sm:short:text-sm text-inherit transition-[transform,opacity] duration-200 after:absolute after:-inset-2 after:content-[''] hover:scale-120 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 		aria-label="Previous site in the UWaterloo webring"
 		onclick={() => go(-1)}
 		onpointerenter={loadMembers}
@@ -62,46 +62,23 @@
 		target="_blank"
 		rel="noopener noreferrer"
 		title="Visit uwaterloo.network"
-		class="block size-9 transition-transform duration-200 hover:scale-110"
+		class="relative block size-7 sm:size-10 sm:short:size-7 transition-transform duration-200 after:absolute after:-inset-2.5 after:content-[''] hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 	>
 		<img
 			src="/uwaterloo-network.svg"
 			alt="UWaterloo Webring"
-			width="36"
-			height="36"
-			class="block size-9"
+			width="40"
+			height="40"
+			class="block size-7 sm:size-10 sm:short:size-7"
 			decoding="async"
 		/>
 	</a>
 	<button
 		type="button"
-		class="webring-arrow"
+		class="relative flex size-6 cursor-pointer items-center justify-center border-none bg-transparent text-sm leading-none sm:size-8 sm:text-lg sm:short:size-6 sm:short:text-sm text-inherit transition-[transform,opacity] duration-200 after:absolute after:-inset-2 after:content-[''] hover:scale-120 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 		aria-label="Next site in the UWaterloo webring"
 		onclick={() => go(1)}
 		onpointerenter={loadMembers}
 		onfocus={loadMembers}>→</button
 	>
 </nav>
-
-<style>
-	.webring-arrow {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 1.75rem;
-		height: 1.75rem;
-		font-size: 1.125rem;
-		line-height: 1;
-		cursor: pointer;
-		background: transparent;
-		border: none;
-		color: inherit;
-		transition:
-			transform 0.2s,
-			opacity 0.2s;
-	}
-	.webring-arrow:hover {
-		transform: scale(1.2);
-		opacity: 0.8;
-	}
-</style>

@@ -3,7 +3,7 @@
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Card from '$lib/components/ui/card/index.js';
 
-	import { animate } from 'animejs';
+	import { hoverLift } from '$lib/motion';
 
 	interface Props {
 		project: {
@@ -17,35 +17,13 @@
 	}
 
 	const { project, index = 0 }: Props = $props();
-
-	let cardEl: HTMLElement | null = $state(null);
-
-	function handleMouseEnter() {
-		if (!cardEl) return;
-		animate(cardEl, {
-			translateY: -3,
-			duration: 250,
-			ease: 'outQuad'
-		});
-	}
-
-	function handleMouseLeave() {
-		if (!cardEl) return;
-		animate(cardEl, {
-			translateY: 0,
-			duration: 300,
-			ease: 'outQuad'
-		});
-	}
 </script>
 
 <div
-	bind:this={cardEl}
-	onmouseenter={handleMouseEnter}
-	onmouseleave={handleMouseLeave}
+	use:hoverLift
 	class="flex h-full w-full flex-col will-change-transform"
 >
-	<Card.Root class="flex h-full w-full flex-col gap-0 overflow-hidden p-0 shadow-none">
+	<Card.Root class="relative flex h-full w-full flex-col gap-0 overflow-hidden p-0 shadow-none transition-colors duration-200 hover:border-foreground/40 has-[a:focus-visible]:border-ring">
 	<div class="aspect-video w-full overflow-hidden bg-muted">
 		<enhanced:img
 			src={project.image}
@@ -54,21 +32,21 @@
 			loading={index < 2 ? 'eager' : 'lazy'}
 		/>
 	</div>
-	<Card.Content class="flex grow flex-col justify-between px-4 py-4 sm:px-6 sm:py-5">
+	<Card.Content class="flex grow flex-col justify-between gap-4 p-4 sm:p-6">
 		<div>
-			<Card.Title class="text-lg sm:text-xl tracking-tight">{project.name}</Card.Title>
-			<Card.Description class="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground"
+			<Card.Title class="text-title tracking-tight">{project.name}</Card.Title>
+			<Card.Description class="mt-2 text-small text-muted-foreground"
 				>{project.description}</Card.Description
 			>
 		</div>
-		<div class="mt-4 flex justify-end">
+		<div class="flex justify-end">
 			<Button
 				variant="outline"
 				href={project.href}
 				target="_blank"
 				rel="external"
 				size="sm"
-				class="gap-2"
+				class="gap-2 text-meta after:absolute after:inset-0 after:content-['']"
 			>
 				View Project
 				<ArrowUpRight size={16} />
