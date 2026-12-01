@@ -8,6 +8,13 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
 	{
+		slug: "november-2026-recap",
+		title: "November 2026 Recap",
+		description: "What I built in November: GPU programming with C++, a custom SemVecNet inference pipeline for WATonomous, WayLink, and a C++ SDK for Convex.",
+		date: "2026-12-01",
+		image: "/november-2026-recap/thumbnail.png",
+	},
+	{
 		slug: "autonomous-motions",
 		title: "Developing a Custom Framework for Autonomous Motions",
 		description:

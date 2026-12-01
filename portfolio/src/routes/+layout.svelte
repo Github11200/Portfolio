@@ -89,7 +89,7 @@
 		class="sr-only z-10000 bg-primary text-meta text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-4 focus:py-2"
 		>Skip to content</a
 	>
-	<div class="flex min-h-dvh w-full flex-col overflow-x-hidden bg-background text-foreground">
+	<div class="flex min-h-dvh w-full flex-col overflow-x-clip bg-background text-foreground">
 		<!-- Top Navigation Bar -->
 		<header class="sticky top-0 z-50 w-full border-b border-border bg-background">
 			<div class="flex h-11 items-stretch justify-between">
@@ -193,7 +193,7 @@
 		</main>
 
 		<!-- Waterloo Network Widget -->
-		<footer class="shrink-0 py-2">
+		<footer class="shrink-0 pt-2 pb-8">
 			<WaterlooWebring />
 		</footer>
 	</div>

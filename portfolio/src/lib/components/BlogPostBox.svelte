@@ -44,7 +44,7 @@
 
 				<PostLink
 					href={post.href}
-					class="mt-auto self-end text-meta after:absolute after:inset-0 after:content-['']"
+					class="mt-auto self-end text-meta active:translate-none! after:absolute after:inset-0 after:content-['']"
 				/>
 			</div>
 		</div>
