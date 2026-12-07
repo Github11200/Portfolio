@@ -12,6 +12,7 @@
 	import GithubLineIcon from '@iconify-svelte/mingcute/github-line';
 	import { FileUser, LibraryBig, Menu, X } from '@lucide/svelte';
 	import { cn } from '$lib/utils';
+	import BlobBackground from '$lib/components/BlobBackground.svelte';
 	import WaterlooWebring from '$lib/components/WaterlooWebring.svelte';
 	import { slide } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
@@ -83,15 +84,16 @@
 <Toaster position="top-center" richColors />
 
 <Tooltip.Provider>
+	<BlobBackground />
 	<div class="pointer-events-none fixed inset-0 z-9999 bg-[url('/grain.png')] opacity-4 mix-blend-multiply" aria-hidden="true"></div>
 	<a
 		href="#main"
 		class="sr-only z-10000 bg-primary text-meta text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-4 focus:py-2"
 		>Skip to content</a
 	>
-	<div class="flex min-h-dvh w-full flex-col overflow-x-clip bg-background text-foreground">
+	<div class="flex min-h-dvh w-full flex-col overflow-x-clip text-foreground">
 		<!-- Top Navigation Bar -->
-		<header class="sticky top-0 z-50 w-full border-b border-border bg-background">
+		<header class="sticky top-0 z-50 w-full border-b border-border bg-background/20 backdrop-blur-lg">
 			<div class="flex h-11 items-stretch justify-between">
 				<!-- Left: Nav Links -->
 				<div class="flex items-stretch">
@@ -164,7 +166,7 @@
 			{#if isMobileMenuOpen}
 				<nav
 					id="mobile-nav"
-					class="flex flex-col border-t border-border sm:hidden"
+					class="flex flex-col border-t border-border bg-background/85 sm:hidden"
 					transition:slide={{ duration: prefersReducedMotion.current ? 0 : 200 }}
 				>
 					{#each navLinks as link}

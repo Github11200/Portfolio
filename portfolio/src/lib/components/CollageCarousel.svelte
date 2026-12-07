@@ -74,7 +74,7 @@
 					aria-hidden={index >= collageItems.length ? 'true' : undefined}
 					tabindex={index >= collageItems.length ? -1 : undefined}
 				>
-					<div class="collage-card flex h-full w-[calc(var(--img-h)*4/3)] flex-col border-b border-border bg-background [--caption-h:1.75rem] [--img-h:min(48vw,calc(100cqh-var(--caption-h)-1px))] sm:[--caption-h:2.25rem] sm:[--img-h:min(28vh,calc(100cqh-var(--caption-h)-1px))] md:[--img-h:min(30vh,calc(100cqh-var(--caption-h)-1px))] lg:[--img-h:min(32vh,calc(100cqh-var(--caption-h)-1px))] xl:[--img-h:min(34vh,calc(100cqh-var(--caption-h)-1px))]">
+					<div class="collage-card flex h-full w-[calc(var(--img-h)*4/3)] flex-col border-b border-border [--caption-h:1.75rem] [--img-h:min(48vw,calc(100cqh-var(--caption-h)-1px))] sm:[--caption-h:2.25rem] sm:[--img-h:min(28vh,calc(100cqh-var(--caption-h)-1px))] md:[--img-h:min(30vh,calc(100cqh-var(--caption-h)-1px))] lg:[--img-h:min(32vh,calc(100cqh-var(--caption-h)-1px))] xl:[--img-h:min(34vh,calc(100cqh-var(--caption-h)-1px))]">
 						<div class="aspect-[4/3] w-full overflow-hidden bg-muted">
 							<img
 								src={item.image}
